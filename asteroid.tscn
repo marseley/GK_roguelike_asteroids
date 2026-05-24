@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://u4ppp6cg45g6"]
+
+[ext_resource type="Script" uid="uid://c236h2hk5pf1" path="res://asteroid.gd" id="1_u87q6"]
+[ext_resource type="Texture2D" uid="uid://bs4a7df02d6ta" path="res://asteroid1.png" id="2_p0ukn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gm5ib"]
+atlas = ExtResource("2_p0ukn")
+region = Rect2(521, 792, 108, 86)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p0ukn"]
+radius = 45.17743
+
+[node name="Asteroid" type="Area2D" unique_id=217569660]
+script = ExtResource("1_u87q6")
+scale_decrease = 0.25
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1051705814]
+texture = SubResource("AtlasTexture_gm5ib")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1929024461]
+shape = SubResource("CircleShape2D_p0ukn")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1088419444]
+position = Vector2(-43, -28)
+rect = Rect2(-10, -15, 107, 88)
