@@ -6,7 +6,6 @@ extends RigidBody2D
 var thrust = Vector2.ZERO
 var rotation_dir = 0
 
-
 @onready var screensize = get_viewport_rect().size
 
 func _ready():
