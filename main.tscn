@@ -3,7 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://blbxbdomsoyc" path="res://space_background.png" id="1_igcax"]
 [ext_resource type="PackedScene" uid="uid://bp2iqmu7xyhif" path="res://ship.tscn" id="2_6rmb8"]
 [ext_resource type="Script" uid="uid://7cduipr1bcvq" path="res://upgrade_menu.gd" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://u4ppp6cg45g6" path="res://asteroid.tscn" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://c62v60ki5ddg5" path="res://asteroid_spawner.gd" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://u4ppp6cg45g6" path="res://asteroid.tscn" id="5_lquwl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
 bg_color = Color(0.6872275, 0.4955868, 0.89653367, 0.34117648)
@@ -62,7 +63,9 @@ offset_right = 52.0
 offset_bottom = 15.499996
 text = "Ulepsz silnik"
 
-[node name="Asteroid" parent="." unique_id=217569660 instance=ExtResource("4_1bvp3")]
-position = Vector2(526, 711)
+[node name="AsteroidSpawner" type="Node" parent="." unique_id=1325656602 node_paths=PackedStringArray("player")]
+script = ExtResource("4_1bvp3")
+asteroid_scene = ExtResource("5_lquwl")
+player = NodePath("../Ship")
 
 [connection signal="pressed" from="CanvasLayer/Control/Panel/Button" to="CanvasLayer/Control" method="_on_button_pressed"]
