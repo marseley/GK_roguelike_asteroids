@@ -8,6 +8,8 @@ extends Area2D
 @export var max_generations: int = 2
 ## O ile zmniejsza się rozmiar z każdym pokoleniem 
 @export var scale_decrease: float = 0.4
+## Przeskalowanie prędkosci dzieci
+@export var child_speed_scale: float = 1.2
 
 @export_category("Kąty Rozbicia")
 ## Minimalny kąt odchylenia od trajektorii pocisku (w stopniach)
@@ -79,8 +81,7 @@ func _spawn_sub_asteroid(new_direction: Vector2) -> void:
 	sub_asteroid.max_spread_angle = self.max_spread_angle
 	
 	# Nadajemy prędkość i rotację nowej asteroidzie
-	# --- MNIEJSZE ASTEROIDY LATAJA SZYBCIEJ ---
-	sub_asteroid.speed = self.speed * 1.2 
+	sub_asteroid.speed = self.speed * child_speed_scale 
 	sub_asteroid.velocity = new_direction * sub_asteroid.speed
 	sub_asteroid.rotation = new_direction.angle()
 	
