@@ -11,6 +11,12 @@ extends Marker2D
 ## Rozmiar pocisku (skala)
 @export var projectile_size: float = 1.0
 
+@export_category("Multishot")
+## Ilość pocisków wystrzeliwanych naraz
+@export_range(1, 5) var projectile_count: int = 1
+## Odstęp w stopniach między pociskami (domyślnie 10)
+@export var spread_angle: float = 10.0
+
 var can_fire: bool = true
 
 func _process(_delta: float) -> void:
@@ -25,24 +31,38 @@ func shoot() -> void:
 	
 	can_fire = false
 	
-	# Tworzymy pocisk
-	var projectile = projectile_scene.instantiate()
-	
-	# USTAWIANIE POZYCJI I ROTACJI
-	projectile.global_position = global_position
-	projectile.rotation = global_rotation
-	
-	# SKALOWANIE 
-	projectile.scale = Vector2.ONE * projectile_size
-	
-	# PRZEKAZYWANIE PRĘDKOŚCI I WSPÓŁRZĘDNYCH RUCHU
-	if "speed" in projectile:
-		projectile.speed = projectile_speed
-	if "velocity" in projectile:
-		projectile.velocity = Vector2.RIGHT.rotated(global_rotation) * projectile_speed
-	
-	# Dodajemy pocisk do głównego drzewa gry 
-	get_tree().root.add_child(projectile)
+	# Pętla generująca tyle pocisków, ile wynosi 'projectile_count'
+	for i in range(projectile_count):
+		var projectile = projectile_scene.instantiate()
+		
+		# Dodajemy łatkę grupy z poprzedniego kroku (żeby asteroidy wybuchały)
+		projectile.add_to_group("projectiles")
+		
+		projectile.global_position = global_position
+		
+		# --- MATEMATYKA KĄTÓW (Rozstawienie pocisków) ---
+		# Obliczamy mnożnik dla każdego pocisku, aby wyśrodkować rozrzut.
+		# np. dla 3 pocisków mnożniki wyniosą: -1, 0, 1
+		# np. dla 2 pocisków mnożniki wyniosą: -0.5, 0.5
+		var offset_multiplier = i - (projectile_count - 1) / 2.0
+		
+		# Mnożymy mnożnik przez nasze 10 stopni (zamienione na radiany)
+		var angle_offset = deg_to_rad(spread_angle) * offset_multiplier
+		
+		# Finalny kąt to rotacja statku + nasze wyliczone odchylenie
+		var final_rotation = global_rotation + angle_offset
+		
+		projectile.rotation = final_rotation
+		projectile.scale = Vector2.ONE * projectile_size
+		
+		# Nadajemy prędkość w wyliczonym kierunku
+		if "speed" in projectile:
+			projectile.speed = projectile_speed
+		if "velocity" in projectile:
+			projectile.velocity = Vector2.RIGHT.rotated(final_rotation) * projectile_speed
+		
+		# Dodajemy pocisk do gry
+		get_tree().root.add_child(projectile)
 	
 	# COOLDOWN
 	await get_tree().create_timer(fire_rate).timeout
