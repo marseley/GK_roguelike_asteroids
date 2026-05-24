@@ -2,15 +2,12 @@ extends RigidBody2D
 
 @export var engine_power = 800
 @export var spin_power = 10000
+@export var upgrade_menu: Control
 
 var thrust = Vector2.ZERO
 var rotation_dir = 0
 
 @onready var screensize = get_viewport_rect().size
-
-func _ready():
-	for i in 100:
-		print(i)
 		
 func get_input():
 	thrust = Vector2.ZERO

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://lmm7txlg687t"]
+
+[ext_resource type="Texture2D" uid="uid://blbxbdomsoyc" path="res://space_background.png" id="1_igcax"]
+[ext_resource type="PackedScene" uid="uid://bp2iqmu7xyhif" path="res://ship.tscn" id="2_6rmb8"]
+[ext_resource type="Script" uid="uid://7cduipr1bcvq" path="res://upgrade_menu.gd" id="3_h2yge"]
+
+[node name="Main" type="Node2D" unique_id=1226024901]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1943151682]
+texture = ExtResource("1_igcax")
+centered = false
+
+[node name="Ship" parent="." unique_id=1061914980 node_paths=PackedStringArray("upgrade_menu") instance=ExtResource("2_6rmb8")]
+position = Vector2(998, 536)
+upgrade_menu = NodePath("../CanvasLayer/Control")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1605869432]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1643122344]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_h2yge")
