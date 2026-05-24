@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b2k56x8hxowfa" path="res://ship.gd" id="1_50qyx"]
 [ext_resource type="Texture2D" uid="uid://bahq213m7dj6v" path="res://spaceShooter2_spritesheet.png" id="1_o3m1g"]
+[ext_resource type="Script" uid="uid://r52vel2ewvbq" path="res://shooter_component.gd" id="3_c3vuw"]
+[ext_resource type="Script" uid="uid://jfdm2sktwyiy" path="res://experience_component.gd" id="4_78o8j"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jqhld"]
 radius = 51.1566
@@ -21,3 +23,9 @@ region_rect = Rect2(448, 59, 114, 80)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1769650031]
 shape = SubResource("CircleShape2D_jqhld")
+
+[node name="ShooterComponent" type="Node2D" parent="." unique_id=2119180847]
+script = ExtResource("3_c3vuw")
+
+[node name="ExperienceComponent" type="Node2D" parent="." unique_id=1546452765]
+script = ExtResource("4_78o8j")
