@@ -89,7 +89,7 @@ func _spawn_sub_asteroid(new_direction: Vector2) -> void:
 	sub_asteroid.position = self.position
 	
 	# Dodajemy obiekt do głównego drzewa gry
-	get_parent().add_child(sub_asteroid)
+	get_parent().call_deferred("add_child", sub_asteroid)
 
 # --- REAKCJA NA KOLIZJE ---
 
@@ -97,12 +97,16 @@ func _on_body_entered(body: Node2D) -> void:
 	# KOLIZJA ZE STATKIEM
 	if body.name == "Ship":
 		print("BUM! Asteroida uderzyła w statek!")
-		# TESTOWO: Udajemy, że statek to pocisk lecący w prawo (Vector2.RIGHT), aby przetestować rozbicie
-		explode(Vector2.RIGHT)
+		
 
 func _on_area_entered(other_area: Area2D) -> void:
-	# PRZYGOTOWANE POD POCISK
-	if "Projectile" in other_area.name or "Bullet" in other_area.name:
+	# TRAFIENIE POCISKIEM
+	
+	# --- PRINTY DO DEBUGGOWANIA ---
+	#print("Grupy tego obiektu to: ", other_area.get_groups())
+	#print("Asteroida dotknęła obiektu o nazwie: ", other_area.name)
+	
+	if other_area.is_in_group("projectiles"):
 		print("Trafienie pociskiem!")
 		# Pobieramy wektor prędkości pocisku 
 		var projectile_vel = other_area.velocity if "velocity" in other_area else Vector2.RIGHT
