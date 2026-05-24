@@ -1,13 +1,64 @@
-[gd_scene load_steps=3 format=3 uid="uid://lmm7txlg687t"]
+[gd_scene format=3 uid="uid://lmm7txlg687t"]
 
 [ext_resource type="Texture2D" uid="uid://blbxbdomsoyc" path="res://space_background.png" id="1_igcax"]
 [ext_resource type="PackedScene" uid="uid://bp2iqmu7xyhif" path="res://ship.tscn" id="2_6rmb8"]
+[ext_resource type="Script" uid="uid://7cduipr1bcvq" path="res://upgrade_menu.gd" id="3_h2yge"]
 
-[node name="Main" type="Node2D"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
+bg_color = Color(0.6872275, 0.4955868, 0.89653367, 0.34117648)
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Main" type="Node2D" unique_id=1226024901]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1943151682]
 texture = ExtResource("1_igcax")
 centered = false
 
-[node name="Ship" parent="." instance=ExtResource("2_6rmb8")]
+[node name="Ship" parent="." unique_id=1061914980 node_paths=PackedStringArray("upgrade_menu") instance=ExtResource("2_6rmb8")]
 position = Vector2(998, 536)
+upgrade_menu = NodePath("../CanvasLayer/Control")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1605869432]
+process_mode = 3
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1643122344 node_paths=PackedStringArray("ship")]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_h2yge")
+ship = NodePath("../../Ship")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control" unique_id=556093418]
+modulate = Color(1, 1, 0, 1)
+custom_minimum_size = Vector2(400, 300)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h2yge")
+
+[node name="Button" type="Button" parent="CanvasLayer/Control/Panel" unique_id=896793575]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.25
+anchor_top = 0.19500001
+anchor_right = 0.25
+anchor_bottom = 0.19500001
+offset_left = -52.0
+offset_top = -15.500004
+offset_right = 52.0
+offset_bottom = 15.499996
+text = "Ulepsz silnik"
+
+[connection signal="pressed" from="CanvasLayer/Control/Panel/Button" to="CanvasLayer/Control" method="_on_button_pressed"]
