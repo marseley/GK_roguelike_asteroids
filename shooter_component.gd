@@ -1,15 +1,14 @@
 extends Marker2D
 
 @export_category("Scena Pocisku")
-## Tutaj przeciągnij plik sceny pocisku (np. Projectile.tscn) z panelu plików
 @export var projectile_scene: PackedScene
 
 @export_category("Statystyki Broni")
-## Szybkostrzelność 
+## Szybkostrzelność (w sekundach)
 @export var fire_rate: float = 0.25
 ## Prędkość lotu pocisku
 @export var projectile_speed: float = 500.0
-## Rozmiar pocisku 
+## Rozmiar pocisku (skala)
 @export var projectile_size: float = 1.0
 
 var can_fire: bool = true

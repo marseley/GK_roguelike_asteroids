@@ -3,15 +3,17 @@
 [ext_resource type="Script" uid="uid://dv7l2lvv65snx" path="res://projectile.gd" id="1_t7eop"]
 [ext_resource type="Texture2D" uid="uid://cwnxa13yeblf" path="res://asset/laser.png" id="2_e7peq"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_xh6v2"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e7peq"]
+size = Vector2(58, 18)
 
-[node name="Projectile" type="Area2D" unique_id=865578307]
+[node name="Projectile" type="Area2D" unique_id=865578307 groups=["projectiles"]]
 script = ExtResource("1_t7eop")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1707493455]
+rotation = 1.5707964
 scale = Vector2(3, 3)
 texture = ExtResource("2_e7peq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1180448317]
-position = Vector2(0, -8)
-shape = SubResource("CircleShape2D_xh6v2")
+position = Vector2(7, 0)
+shape = SubResource("RectangleShape2D_e7peq")
