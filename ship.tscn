@@ -5,9 +5,14 @@
 [ext_resource type="Script" uid="uid://r52vel2ewvbq" path="res://shooter_component.gd" id="3_c3vuw"]
 [ext_resource type="Script" uid="uid://jfdm2sktwyiy" path="res://experience_component.gd" id="4_78o8j"]
 [ext_resource type="PackedScene" uid="uid://d0js5qu1qow20" path="res://Projectile.tscn" id="4_xpsff"]
+[ext_resource type="Script" uid="uid://ccgrtf577ppds" path="res://shield.gd" id="6_xpsff"]
+[ext_resource type="Texture2D" uid="uid://byyex0vxmpu0k" path="res://1.png" id="7_pb2vj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jqhld"]
 radius = 51.1566
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qxn0r"]
+radius = 8.0
 
 [node name="Ship" type="RigidBody2D" unique_id=105212452 groups=["player"]]
 can_sleep = false
@@ -32,3 +37,18 @@ projectile_scene = ExtResource("4_xpsff")
 
 [node name="ExperienceComponent" type="Node2D" parent="." unique_id=1546452765]
 script = ExtResource("4_78o8j")
+
+[node name="ShieldUpgrade" type="Node2D" parent="." unique_id=1068610757]
+script = ExtResource("6_xpsff")
+
+[node name="ShieldVisual" type="Sprite2D" parent="ShieldUpgrade" unique_id=435132323]
+texture = ExtResource("7_pb2vj")
+offset = Vector2(130, 0)
+
+[node name="Area2D" type="Area2D" parent="ShieldUpgrade" unique_id=1063150363]
+position = Vector2(130, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShieldUpgrade/Area2D" unique_id=500797012]
+shape = SubResource("CircleShape2D_qxn0r")
+
+[connection signal="area_entered" from="ShieldUpgrade/Area2D" to="ShieldUpgrade" method="_on_area_2d_area_entered"]

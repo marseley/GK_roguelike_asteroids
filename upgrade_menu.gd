@@ -110,3 +110,20 @@ func _on_multi_shot_pressed() -> void:
 			else:
 				print("Osiągnięto maksymalny poziom Multishot (5)!")
 	toggle_menu()
+	
+
+func _on_shield_pressed() -> void:
+	if ship:
+		var shield = ship.get_node_or_null("ShieldUpgrade")
+		if shield:
+			if not shield.is_unlocked:
+				# POZIOM 1: Odblokowanie tarczy
+				shield.is_unlocked = true
+				shield.visible = true
+				print("Tarcza odblokowana!")
+			else:
+				# KOLEJNE POZIOMY: Zwiększamy prędkość obrotu tarczy o 50%
+				shield.rotation_speed *= 1.5
+				print("Tarcza kręci się szybciej! Nowa prędkość: ", shield.rotation_speed)
+				
+	toggle_menu()
