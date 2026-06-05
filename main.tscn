@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://lmm7txlg687t"]
 
+[ext_resource type="Script" uid="uid://bd7j3jwgr55ag" path="res://main.gd" id="1_7mycd"]
 [ext_resource type="Texture2D" uid="uid://blbxbdomsoyc" path="res://space_background.png" id="1_igcax"]
 [ext_resource type="PackedScene" uid="uid://bp2iqmu7xyhif" path="res://ship.tscn" id="2_6rmb8"]
 [ext_resource type="Script" uid="uid://7cduipr1bcvq" path="res://upgrade_menu.gd" id="3_h2yge"]
@@ -16,6 +17,7 @@ bg_color = Color(0.49803922, 0.49803922, 0.49803922, 0.41568628)
 bg_color = Color(0.73318315, 0.5749654, 0.20693418, 1)
 
 [node name="Main" type="Node2D" unique_id=1226024901]
+script = ExtResource("1_7mycd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1943151682]
 texture = ExtResource("1_igcax")
@@ -28,7 +30,8 @@ upgrade_menu = NodePath("../CanvasLayer/Control")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1605869432]
 process_mode = 3
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=1643122344 node_paths=PackedStringArray("ship")]
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1643122344]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -36,7 +39,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_h2yge")
-ship = NodePath("../../Ship")
 
 [node name="Panel" type="Panel" parent="CanvasLayer/Control" unique_id=556093418]
 modulate = Color(1, 1, 0, 1)

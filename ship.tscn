@@ -9,7 +9,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_jqhld"]
 radius = 51.1566
 
-[node name="Ship" type="RigidBody2D" unique_id=105212452]
+[node name="Ship" type="RigidBody2D" unique_id=105212452 groups=["player"]]
 can_sleep = false
 linear_damp = 1.0
 angular_damp = 2.0

@@ -50,6 +50,20 @@ func _handle_screen_wrapping() -> void:
 
 # --- GŁÓWNA LOGIKA ROZBICIA ---
 func explode(projectile_velocity: Vector2) -> void:
+	
+	# 1. SZUKAMY GRACZA I DODAJEMY XP
+	var players = get_tree().get_nodes_in_group("player")
+	if players.size() > 0:
+		var player_ship = players[0]
+		var xp_comp = player_ship.get_node_or_null("ExperienceComponent")
+		if xp_comp:
+			# Kalkulacja XP: Pokolenie 0 daje 30 XP, Pokolenie 1 daje 20 XP itd.
+			var xp_to_give = 30 - (current_generation * 10)
+			xp_to_give = max(xp_to_give, 10) # Zabezpieczenie, żeby minimalnie dawało 10 XP
+			
+			xp_comp.add_xp(xp_to_give)
+			print("Gracz otrzymuje ", xp_to_give, " XP za zniszczenie asteroidy gen: ", current_generation)
+			
 	if current_generation < max_generations:
 		# Pobieramy kierunek pocisku
 		var base_direction = projectile_velocity.normalized()
