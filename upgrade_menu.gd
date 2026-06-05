@@ -54,6 +54,59 @@ func _on_size_pressed() -> void:
 				
 	toggle_menu()
 
-
 func _on_xp_pressed() -> void:
-	pass # Replace with function body.
+	if ship:
+		# Szukamy bezpiecznie komponentu ExperienceComponent na statku
+		var xp_comp = ship.get_node_or_null("ExperienceComponent")
+		
+		if xp_comp:
+			# Sprawdzamy, czy komponent ma już zmienną odpowiadającą za mnożnik
+			if "xp_multiplier" in xp_comp:
+				xp_comp.xp_multiplier += 0.2  # Zwiększamy zysk o 20%
+				print("Ulepszono zysk XP! Nowy mnożnik: x", xp_comp.xp_multiplier)
+				
+	toggle_menu()
+
+
+func _on_firerate_pressed() -> void:
+	if ship:
+		var shooter_comp = ship.get_node_or_null("ShooterComponent")
+		if shooter_comp:
+			# Zmniejszamy czas między strzałami o 0.04 sekundy.
+			# max(0.05, ...) to zabezpieczenie, żeby broń nie strzelała nieskończenie szybko (crash gry).
+			shooter_comp.fire_rate = max(0.05, shooter_comp.fire_rate - 0.04)
+			print("Szybkostrzelność zwiększona! Nowy cooldown: ", shooter_comp.fire_rate, "s")
+	toggle_menu()
+
+
+func _on_bullet_size_pressed() -> void:
+	if ship:
+		var shooter_comp = ship.get_node_or_null("ShooterComponent")
+		if shooter_comp:
+			# Zwiększamy skalę pocisku o 25% przy każdym kliknięciu
+			shooter_comp.projectile_size += 0.25
+			print("Rozmiar pocisku zwiększony! Aktualna skala: ", shooter_comp.projectile_size)
+	toggle_menu()
+	
+
+func _on_bullet_speed_pressed() -> void:
+	if ship:
+		var shooter_comp = ship.get_node_or_null("ShooterComponent")
+		if shooter_comp:
+			# Dodajemy 150 do prędkości lotu pocisku
+			shooter_comp.projectile_speed += 150.0
+			print("Prędkość pocisku zwiększona! Nowa prędkość: ", shooter_comp.projectile_speed)
+	toggle_menu()
+
+
+func _on_multi_shot_pressed() -> void:
+	if ship:
+		var shooter_comp = ship.get_node_or_null("ShooterComponent")
+		if shooter_comp:
+			# Twój skrypt ma ograniczenie @export_range(1, 5), więc limitujemy ulepszenie do max 5 pocisków
+			if shooter_comp.projectile_count < 5:
+				shooter_comp.projectile_count += 1
+				print("Multishot ulepszony! Liczba pocisków wystrzeliwanych naraz: ", shooter_comp.projectile_count)
+			else:
+				print("Osiągnięto maksymalny poziom Multishot (5)!")
+	toggle_menu()

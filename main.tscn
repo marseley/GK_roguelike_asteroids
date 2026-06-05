@@ -31,7 +31,6 @@ upgrade_menu = NodePath("../CanvasLayer/Control")
 process_mode = 3
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=1643122344]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -68,7 +67,7 @@ offset_left = -67.600006
 offset_top = -15.400002
 offset_right = 67.399994
 offset_bottom = 15.599998
-text = "Ulepsz silnik"
+text = "Prędkość statku"
 
 [node name="Size" type="Button" parent="CanvasLayer/Control/Panel" unique_id=29313513]
 layout_mode = 1
@@ -81,7 +80,7 @@ offset_left = -67.4
 offset_top = -15.600006
 offset_right = 67.6
 offset_bottom = 15.399994
-text = "Zmniejsz statek"
+text = "Rozmiar statku"
 
 [node name="Spin" type="Button" parent="CanvasLayer/Control/Panel" unique_id=1477983895]
 layout_mode = 1
@@ -94,20 +93,72 @@ offset_left = -205.20001
 offset_top = -546.8
 offset_right = -70.20001
 offset_bottom = -515.8
-text = "Ulepsz obrót"
+text = "Manewrowość"
 
 [node name="Xp" type="Button" parent="CanvasLayer/Control/Panel" unique_id=1260142624]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.21400002
-anchor_top = 0.52500004
-anchor_right = 0.21400002
-anchor_bottom = 0.52500004
+anchor_left = 0.216
+anchor_top = 0.87200004
+anchor_right = 0.216
+anchor_bottom = 0.87200004
+offset_left = -67.4
+offset_top = -15.600006
+offset_right = 67.6
+offset_bottom = 15.399994
+text = "Przelicznik XP"
+
+[node name="Firerate" type="Button" parent="CanvasLayer/Control/Panel" unique_id=834864767]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.78200006
+anchor_top = 0.105000004
+anchor_right = 0.78200006
+anchor_bottom = 0.105000004
+offset_left = -70.80002
+offset_top = -14.500002
+offset_right = 77.19998
+offset_bottom = 16.499998
+text = "Szybkosztrzelność"
+
+[node name="BulletSize" type="Button" parent="CanvasLayer/Control/Panel" unique_id=320935631]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.78700006
+anchor_top = 0.245
+anchor_right = 0.78700006
+anchor_bottom = 0.245
+offset_left = -73.80002
+offset_top = -15.5
+offset_right = 74.19998
+offset_bottom = 15.5
+text = "Rozmiar pocisków"
+
+[node name="BulletSpeed" type="Button" parent="CanvasLayer/Control/Panel" unique_id=1477710746]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.78900003
+anchor_top = 0.395
+anchor_right = 0.78900003
+anchor_bottom = 0.395
+offset_left = -77.600006
+offset_top = -15.5
+offset_right = 77.399994
+offset_bottom = 15.5
+text = "Prędkość pocisków"
+
+[node name="MultiShot" type="Button" parent="CanvasLayer/Control/Panel" unique_id=1950709877]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.77900004
+anchor_top = 0.87200004
+anchor_right = 0.77900004
+anchor_bottom = 0.87200004
 offset_left = -67.600006
-offset_top = -15.500015
+offset_top = -15.600006
 offset_right = 67.399994
-offset_bottom = 15.499985
-text = "Wiecej XP"
+offset_bottom = 15.399994
+text = "Wielostrzał"
 
 [node name="AsteroidSpawner" type="Node" parent="." unique_id=1325656602 node_paths=PackedStringArray("player")]
 script = ExtResource("4_1bvp3")
@@ -127,3 +178,7 @@ step = 0.1
 [connection signal="pressed" from="CanvasLayer/Control/Panel/Size" to="CanvasLayer/Control" method="_on_size_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/Panel/Spin" to="CanvasLayer/Control" method="_on_spin_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/Panel/Xp" to="CanvasLayer/Control" method="_on_xp_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Panel/Firerate" to="CanvasLayer/Control" method="_on_firerate_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Panel/BulletSize" to="CanvasLayer/Control" method="_on_bullet_size_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Panel/BulletSpeed" to="CanvasLayer/Control" method="_on_bullet_speed_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Panel/MultiShot" to="CanvasLayer/Control" method="_on_multi_shot_pressed"]

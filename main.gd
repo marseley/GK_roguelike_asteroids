@@ -5,6 +5,7 @@ extends Node2D
 @onready var upgrade_menu = $CanvasLayer/Control
 
 func _ready() -> void:
+	upgrade_menu.ship = ship
 	var xp_comp = ship.get_node("ExperienceComponent")
 	
 	# 1. Łączymy sygnał zmiany XP z paskiem
