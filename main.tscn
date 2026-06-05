@@ -30,7 +30,8 @@ upgrade_menu = NodePath("../CanvasLayer/Control")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1605869432]
 process_mode = 3
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=1643122344]
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1643122344 node_paths=PackedStringArray("ship")]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,6 +39,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_h2yge")
+ship = NodePath("../../Ship")
 
 [node name="Panel" type="Panel" parent="CanvasLayer/Control" unique_id=556093418]
 modulate = Color(1, 1, 0, 1)
@@ -98,13 +100,13 @@ text = "Manewrowość"
 [node name="Xp" type="Button" parent="CanvasLayer/Control/Panel" unique_id=1260142624]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.216
-anchor_top = 0.87200004
-anchor_right = 0.216
-anchor_bottom = 0.87200004
-offset_left = -67.4
+anchor_left = 0.49600002
+anchor_top = 0.882
+anchor_right = 0.49600002
+anchor_bottom = 0.882
+offset_left = -67.40001
 offset_top = -15.600006
-offset_right = 67.6
+offset_right = 67.59999
 offset_bottom = 15.399994
 text = "Przelicznik XP"
 
@@ -150,15 +152,28 @@ text = "Prędkość pocisków"
 [node name="MultiShot" type="Button" parent="CanvasLayer/Control/Panel" unique_id=1950709877]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.77900004
-anchor_top = 0.87200004
-anchor_right = 0.77900004
-anchor_bottom = 0.87200004
+anchor_left = 0.794
+anchor_top = 0.54200006
+anchor_right = 0.794
+anchor_bottom = 0.54200006
 offset_left = -67.600006
-offset_top = -15.600006
+offset_top = -15.600021
 offset_right = 67.399994
-offset_bottom = 15.399994
+offset_bottom = 15.399979
 text = "Wielostrzał"
+
+[node name="Shield" type="Button" parent="CanvasLayer/Control/Panel" unique_id=1607821387]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.21900001
+anchor_top = 0.535
+anchor_right = 0.21900001
+anchor_bottom = 0.535
+offset_left = -67.600006
+offset_top = -15.500015
+offset_right = 67.399994
+offset_bottom = 15.499985
+text = "Tarcza"
 
 [node name="AsteroidSpawner" type="Node" parent="." unique_id=1325656602 node_paths=PackedStringArray("player")]
 script = ExtResource("4_1bvp3")
@@ -182,3 +197,4 @@ step = 0.1
 [connection signal="pressed" from="CanvasLayer/Control/Panel/BulletSize" to="CanvasLayer/Control" method="_on_bullet_size_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/Panel/BulletSpeed" to="CanvasLayer/Control" method="_on_bullet_speed_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/Panel/MultiShot" to="CanvasLayer/Control" method="_on_multi_shot_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Panel/Shield" to="CanvasLayer/Control" method="_on_shield_pressed"]
