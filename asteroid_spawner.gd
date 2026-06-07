@@ -22,12 +22,14 @@ extends Node
 
 var current_wave: int = 0
 var spawned_in_current_wave: int = 0
+var is_spawning_active: bool = true
 
 var wave_timer: Timer
 var spawn_timer: Timer
 
 func _ready() -> void:
 	randomize()
+	add_to_group("spawners")
 	_setup_timers()
 	start_wave(0)
 
@@ -41,7 +43,16 @@ func _setup_timers() -> void:
 	spawn_timer.timeout.connect(_spawn_asteroid)
 	add_child(spawn_timer)
 
+func stop_spawning() -> void:
+	is_spawning_active = false
+	spawn_timer.stop()
+	wave_timer.stop()
+	print("Spawner: Działanie zatrzymane z powodu śmierci gracza.")
+
 func start_wave(wave_index: int) -> void:
+	# Blokada, jeśli spawner został zatrzymany
+	if not is_spawning_active: return
+	
 	# Zabezpieczenie przed końcem gry (jeśli skończą się zdefiniowane fale, zapętlamy ostatnią)
 	current_wave = min(wave_index, wave_asteroid_counts.size() - 1)
 	spawned_in_current_wave = 0
@@ -60,10 +71,16 @@ func start_wave(wave_index: int) -> void:
 	spawn_timer.start(spawn_interval)
 
 func _on_wave_finished() -> void:
+	# Blokada, jeśli spawner został zatrzymany
+	if not is_spawning_active: return
+	
 	print("Koniec fali. Zaczynamy kolejną!")
 	start_wave(current_wave + 1)
 
 func _spawn_asteroid() -> void:
+	# Blokada, jeśli spawner został zatrzymany
+	if not is_spawning_active: return
+	
 	if spawned_in_current_wave >= wave_asteroid_counts[current_wave]:
 		spawn_timer.stop() # Wyłączamy spawn, zaczyna się "czas spokoju" w fali
 		return

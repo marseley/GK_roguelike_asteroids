@@ -112,6 +112,13 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Ship":
 		print("BUM! Asteroida uderzyła w statek!")
 		
+		if body.has_method("die"):
+			body.die()
+		
+		# -- For debbuging use only --
+		#Asteroida też wybucha przy uderzeniu w statek
+		#explode(Vector2.ZERO)
+		
 
 func _on_area_entered(other_area: Area2D) -> void:
 	# TRAFIENIE POCISKIEM
@@ -127,3 +134,14 @@ func _on_area_entered(other_area: Area2D) -> void:
 		
 		explode(projectile_vel)
 		other_area.queue_free() # Niszczymy pocisk po zderzeniu
+
+func freeze() -> void:
+	# 1. Zerujemy prędkość, aby asteroida natychmiast stanęła w miejscu
+	velocity = Vector2.ZERO
+	
+	# 2. Całkowicie wyłączamy funkcję _process(delta) dla tego obiektu.
+	set_process(false)
+	
+	# 3. Wyłączamy kolizje
+	monitoring = false
+	monitorable = false

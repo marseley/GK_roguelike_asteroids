@@ -74,7 +74,7 @@ func _on_firerate_pressed() -> void:
 		if shooter_comp:
 			# Zmniejszamy czas między strzałami o 0.04 sekundy.
 			# max(0.05, ...) to zabezpieczenie, żeby broń nie strzelała nieskończenie szybko (crash gry).
-			shooter_comp.fire_rate = max(0.05, shooter_comp.fire_rate - 0.04)
+			shooter_comp.fire_rate = max(0.05, shooter_comp.fire_rate - 0.06)
 			print("Szybkostrzelność zwiększona! Nowy cooldown: ", shooter_comp.fire_rate, "s")
 	toggle_menu()
 

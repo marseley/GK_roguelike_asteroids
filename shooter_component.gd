@@ -13,7 +13,7 @@ extends Marker2D
 
 @export_category("Multishot")
 ## Ilość pocisków wystrzeliwanych naraz
-@export_range(1, 5) var projectile_count: int = 1
+@export_range(1, 5) var projectile_count: int = 3
 ## Odstęp w stopniach między pociskami (domyślnie 10)
 @export var spread_angle: float = 10.0
 

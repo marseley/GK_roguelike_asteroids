@@ -34,6 +34,8 @@ shape = SubResource("CircleShape2D_jqhld")
 position = Vector2(40, 0)
 script = ExtResource("3_c3vuw")
 projectile_scene = ExtResource("4_xpsff")
+fire_rate = 0.5
+projectile_count = 1
 
 [node name="ExperienceComponent" type="Node2D" parent="." unique_id=1546452765]
 script = ExtResource("4_78o8j")

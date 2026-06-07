@@ -10,7 +10,7 @@ region = Rect2(521, 792, 108, 86)
 [sub_resource type="CircleShape2D" id="CircleShape2D_p0ukn"]
 radius = 45.17743
 
-[node name="Asteroid" type="Area2D" unique_id=217569660]
+[node name="Asteroid" type="Area2D" unique_id=217569660 groups=["asteroids"]]
 script = ExtResource("1_u87q6")
 scale_decrease = 0.25
 
