@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bp2iqmu7xyhif"]
 
 [ext_resource type="Script" uid="uid://b2k56x8hxowfa" path="res://ship.gd" id="1_50qyx"]
-[ext_resource type="Texture2D" uid="uid://bahq213m7dj6v" path="res://spaceShooter2_spritesheet.png" id="1_o3m1g"]
+[ext_resource type="Texture2D" uid="uid://dsjbbykffod46" path="res://asset/ship_2.png" id="2_pb2vj"]
 [ext_resource type="Script" uid="uid://r52vel2ewvbq" path="res://shooter_component.gd" id="3_c3vuw"]
 [ext_resource type="Script" uid="uid://jfdm2sktwyiy" path="res://experience_component.gd" id="4_78o8j"]
 [ext_resource type="PackedScene" uid="uid://d0js5qu1qow20" path="res://Projectile.tscn" id="4_xpsff"]
@@ -22,9 +22,9 @@ script = ExtResource("1_50qyx")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1926606598]
-rotation = -1.5708
-texture = ExtResource("1_o3m1g")
-region_enabled = true
+rotation = 1.5707964
+scale = Vector2(3, 3)
+texture = ExtResource("2_pb2vj")
 region_rect = Rect2(448, 59, 114, 80)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1769650031]

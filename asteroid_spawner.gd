@@ -112,7 +112,7 @@ func _spawn_asteroid() -> void:
 # --- LOGIKA POJAWIANIA SIĘ NA KRAWĘDZIACH ---
 func _get_safe_spawn_position() -> Vector2:
 	var screen_size = get_viewport().get_visible_rect().size
-	var spawn_margin = 0.0 # Pojawią się 50 pikseli za ekranem
+	var spawn_margin = 0.0 # Pojawią się 0 pikseli za ekranem
 	var final_pos = Vector2.ZERO
 	
 	# Próbujemy znaleźć bezpieczne miejsce max 30 razy 
