@@ -26,3 +26,19 @@ func _integrate_forces(state):
 	xform.origin.x = wrapf(xform.origin.x, 0, screensize.x)
 	xform.origin.y = wrapf(xform.origin.y, 0, screensize.y)
 	state.transform = xform
+	
+func die() -> void:
+	print("Gracz przegrał!")
+	
+	# ExperienceManager.lose_xp()
+	
+	# Wywołanie zatrzymania spawner
+	get_tree().call_group("spawners", "stop_spawning")
+	
+	# Wywołanie zamrozenia asteroid
+	get_tree().call_group("asteroids", "freeze")
+	
+	# Wywołanie zamrozenia pociskow
+	get_tree().call_group("projectiles", "freeze")
+	
+	queue_free() 
