@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://byyex0vxmpu0k" path="res://1.png" id="7_pb2vj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jqhld"]
-radius = 51.1566
+radius = 45.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qxn0r"]
 radius = 8.0

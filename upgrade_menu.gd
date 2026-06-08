@@ -32,23 +32,26 @@ func _on_power_pressed() -> void:
 
 func _on_size_pressed() -> void:
 	if ship:
-		# 1. Pobieramy obecną skalę ze Sprite2D zamiast z RigidBody
 		var sprite = ship.get_node("Sprite2D")
 		var collision = ship.get_node("CollisionShape2D")
 		
 		if sprite and collision:
-			var current_scale = sprite.scale
-			
-			# Zabezpieczenie, żeby statek nie stał się za mały
-			if current_scale.x > 0.2:
-				# Zmniejszamy o 0.1
-				var new_scale = current_scale - Vector2(0.1, 0.1)
+			# Zabezpieczenie limitu
+			if sprite.scale.x > 0.2:
 				
-				# 2. Skalujemy Sprite i CollisionShape osobno!
-				sprite.scale = new_scale
-				collision.scale = new_scale
+				# Współczynnik zmniejszenia. 0.9
+				var shrink_factor = Vector2(0.9, 0.9)
 				
-				print("Nowa skala statku: ", new_scale)
+				# Mnożymy skalę obu obiektów
+				sprite.scale *= shrink_factor
+				collision.scale *= shrink_factor
+				
+				var weapon = ship.get_node("WeaponComponent")
+				if weapon:
+					# Przysuwamy miejsce wystrzału bliżej środka statku 
+					weapon.position *= shrink_factor
+				
+				print("Zmniejszono statek! Nowa skala grafiki: ", sprite.scale)
 			else:
 				print("Statek jest już maksymalnie mały!")
 				

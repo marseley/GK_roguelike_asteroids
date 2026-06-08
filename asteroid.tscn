@@ -20,5 +20,6 @@ scale = Vector2(0.9, 0.8)
 shape = SubResource("CircleShape2D_p0ukn")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1088419444]
+visible = false
 position = Vector2(-43, -28)
 rect = Rect2(-10, -15, 107, 88)
