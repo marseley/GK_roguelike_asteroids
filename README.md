@@ -25,7 +25,7 @@ A dynamic, wave-based space survival game built with **Godot 4**. The game takes
    * Movement: W/A/D
    * Shoot: Space
    * Instant Restart: `4`
-   * Dev level UP: '`1`
+   * Dev level UP: `1`
 
 ## 🤝 Team / Contributors
 * [marseley] - Core Mechanics, Spawner, Weapon Systems
