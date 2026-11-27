@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://brufd8mixx78n"]
+
+[ext_resource type="Texture2D" uid="uid://b10t7ex7mrlc3" path="res://asset/Fast.png" id="1_jvkev"]
+[ext_resource type="Script" uid="uid://1ora5ysb5mqn" path="res://EnemyFast.gd" id="1_tiych"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tiych"]
+radius = 54.918118
+
+[node name="EnemyFast" type="Area2D" unique_id=623276797]
+rotation = 3.1415927
+scale = Vector2(0.05, 0.05)
+script = ExtResource("1_tiych")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=998556620]
+texture = ExtResource("1_jvkev")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1165002117]
+position = Vector2(-16, 18)
+scale = Vector2(5, 13)
+shape = SubResource("CircleShape2D_tiych")

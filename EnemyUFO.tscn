@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cdt7cohqg7iec"]
+
+[ext_resource type="Texture2D" uid="uid://be0ue74q571d5" path="res://asset/UFO.png" id="1_cwlub"]
+[ext_resource type="Script" uid="uid://j6yaxyxgi63b" path="res://EnemyUFO.gd" id="1_l245p"]
+[ext_resource type="PackedScene" uid="uid://c3jfxbkis4exf" path="res://EnemyBullet.tscn" id="2_kjidn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l245p"]
+
+[node name="EnemyUfo" type="Area2D" unique_id=287315641]
+scale = Vector2(0.05, 0.05)
+script = ExtResource("1_l245p")
+bullet_scene = ExtResource("2_kjidn")
+bullet_speed = 140.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1058785087]
+texture = ExtResource("1_cwlub")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1856802500]
+scale = Vector2(50, 50)
+shape = SubResource("CircleShape2D_l245p")

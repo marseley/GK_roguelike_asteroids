@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://6ont535rx4bo"]
+
+[ext_resource type="Texture2D" uid="uid://b5368thcn0g3t" path="res://asset/Swarm.png" id="1_42co3"]
+[ext_resource type="Script" uid="uid://bs71in3ht1k3o" path="res://EnemySwarm.gd" id="1_lf6y3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lf6y3"]
+
+[node name="EnemySwarm" type="Area2D" unique_id=1651453858]
+scale = Vector2(0.04, 0.04)
+script = ExtResource("1_lf6y3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=383496645]
+texture = ExtResource("1_42co3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1708692444]
+scale = Vector2(50, 50)
+shape = SubResource("CircleShape2D_lf6y3")

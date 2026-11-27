@@ -6,6 +6,9 @@
 [ext_resource type="Script" uid="uid://7cduipr1bcvq" path="res://upgrade_menu.gd" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://c62v60ki5ddg5" path="res://asteroid_spawner.gd" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://u4ppp6cg45g6" path="res://asteroid.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://brufd8mixx78n" path="res://EnemyFast.tscn" id="7_kek77"]
+[ext_resource type="PackedScene" uid="uid://6ont535rx4bo" path="res://EnemySwarm.tscn" id="8_4c57u"]
+[ext_resource type="PackedScene" uid="uid://cdt7cohqg7iec" path="res://EnemyUFO.tscn" id="9_efxa6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
 bg_color = Color(0.6872275, 0.4955868, 0.89653367, 0.34117648)
@@ -179,6 +182,9 @@ text = "Tarcza"
 script = ExtResource("4_1bvp3")
 asteroid_scene = ExtResource("5_lquwl")
 player = NodePath("../Ship")
+ufo_scene = ExtResource("9_efxa6")
+fast_scene = ExtResource("7_kek77")
+swarm_scene = ExtResource("8_4c57u")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1004166621]
 offset_left = 292.0
