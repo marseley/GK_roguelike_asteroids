@@ -6,6 +6,7 @@ extends RigidBody2D
 
 var thrust = Vector2.ZERO
 var rotation_dir = 0
+var is_dead = false
 
 @onready var screensize = get_viewport_rect().size
 		
@@ -27,8 +28,13 @@ func _integrate_forces(state):
 	xform.origin.y = wrapf(xform.origin.y, 0, screensize.y)
 	state.transform = xform
 	
-func die() -> void:
-	print("Gracz przegrał!")
+func die(killer: String = "Nieznane") -> void:
+	# Kilka kolizji w jednej klatce nie może zapisać śmierci dwa razy
+	if is_dead: return
+	is_dead = true
+	print("Gracz przegrał! Zabił go: ", killer)
+	
+	RunStats.end_run(killer, $ExperienceComponent.level)
 	
 	# ExperienceManager.lose_xp()
 	

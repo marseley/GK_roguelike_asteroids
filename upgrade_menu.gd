@@ -2,6 +2,12 @@ extends Control
 
 @export var ship: RigidBody2D 
 
+func _ready() -> void:
+	# Statystyki: zapisujemy każde wybrane ulepszenie pod nazwą z przycisku
+	for button in $Panel.get_children():
+		if button is Button:
+			button.pressed.connect(func(): RunStats.record_upgrade(button.text))
+
 func _input(event):
 	if event.is_action_pressed("upgrade_menu"):
 		toggle_menu()

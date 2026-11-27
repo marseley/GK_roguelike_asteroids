@@ -113,7 +113,7 @@ func _on_body_entered(body: Node2D) -> void:
 		print("BUM! Asteroida uderzyła w statek!")
 		
 		if body.has_method("die"):
-			body.die()
+			body.die("Asteroida")
 		
 		# -- For debbuging use only --
 		#Asteroida też wybucha przy uderzeniu w statek

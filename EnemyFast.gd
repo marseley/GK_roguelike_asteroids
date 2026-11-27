@@ -27,7 +27,7 @@ func _on_area_entered(area: Area2D) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Ship" and body.has_method("die"):
-		body.die()
+		body.die("Zielony myśliwiec")
 
 func freeze() -> void:
 	velocity = Vector2.ZERO

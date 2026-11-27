@@ -65,6 +65,8 @@ func start_wave(wave_index: int) -> void:
 	
 	# Zabezpieczenie przed końcem gry (jeśli skończą się zdefiniowane fale, zapętlamy ostatnią)
 	current_wave = min(wave_index, wave_asteroid_counts.size() - 1)
+	# Prawdziwy numer fali (current_wave zatrzymuje się na ostatniej zdefiniowanej)
+	RunStats.set_wave(wave_index + 1)
 	spawned_in_current_wave = 0
 	
 	var total_time = wave_durations[current_wave]

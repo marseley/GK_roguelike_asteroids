@@ -4,6 +4,10 @@ extends Node2D
 @onready var xp_bar = $ProgressBar
 @onready var upgrade_menu = $CanvasLayer/Control
 
+func _enter_tree() -> void:
+	# _enter_tree rusza przed _ready dzieci, więc spawner zapisze już fale nowego podejścia
+	RunStats.start_run()
+
 func _ready() -> void:
 	upgrade_menu.ship = ship
 	var xp_comp = ship.get_node("ExperienceComponent")
@@ -16,6 +20,31 @@ func _ready() -> void:
 	
 	# Ustawiamy pasek na start
 	_on_xp_changed(xp_comp.current_xp, xp_comp.max_xp)
+	
+	RunStats.run_ended.connect(_show_game_over, CONNECT_DEFERRED)
+
+# Ekran końca gry ze statystykami (do screenshota w ankiecie)
+func _show_game_over(_run: Dictionary) -> void:
+	var layer = CanvasLayer.new()
+	layer.layer = 10
+	add_child(layer)
+	
+	var center = CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(center)
+	
+	var panel = PanelContainer.new()
+	var style = StyleBoxFlat.new()
+	style.bg_color = Color(0, 0, 0, 0.8)
+	style.set_content_margin_all(32)
+	style.set_corner_radius_all(8)
+	panel.add_theme_stylebox_override("panel", style)
+	center.add_child(panel)
+	
+	var label = Label.new()
+	label.text = RunStats.summary_text()
+	label.add_theme_font_size_override("font_size", 28)
+	panel.add_child(label)
 
 # Funkcja aktualizująca pasek
 func _on_xp_changed(current: int, maximum: int) -> void:

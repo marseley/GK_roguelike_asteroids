@@ -69,7 +69,7 @@ func _on_area_entered(area: Area2D) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Ship" and body.has_method("die"):
-		body.die()
+		body.die("UFO")
 
 func freeze() -> void:
 	set_process(false)
