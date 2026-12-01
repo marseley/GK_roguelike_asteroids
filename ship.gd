@@ -9,6 +9,15 @@ var rotation_dir = 0
 var is_dead = false
 
 @onready var screensize = get_viewport_rect().size
+
+func _ready() -> void:
+	# Godot liczy bezwładność z kształtu kolizji (rośnie z promieniem do kwadratu).
+	# Bez tego zmniejszanie statku przyspieszało obrót: przy 50% rozmiaru ~3,5x, przy 35% ~8x.
+	# Ustawiamy na stałe bezwładność bazowego statku (koło: m * r^2 / 2), żeby "Rozmiar statku" zmieniał tylko hitbox.
+	var shape = $CollisionShape2D.shape
+	if shape is CircleShape2D:
+		var r = shape.radius * $CollisionShape2D.scale.x
+		inertia = mass * r * r / 2.0
 		
 func get_input():
 	thrust = Vector2.ZERO

@@ -2,11 +2,15 @@ extends Control
 
 @export var ship: RigidBody2D 
 
+## Limit mocy silnika: 2x bazowa (800) – prędkość maks. ~1450 px/s, przelot przez ekran ~1,3 s
+const MAX_ENGINE_POWER := 1600.0
+## Najmniejszy rozmiar statku względem startowego
+const MIN_SHIP_SCALE := 0.5
+
 func _ready() -> void:
 	# Statystyki: zapisujemy każde wybrane ulepszenie pod nazwą z przycisku
-	for button in $Panel.get_children():
-		if button is Button:
-			button.pressed.connect(func(): RunStats.record_upgrade(button.text))
+	for button in find_children("*", "Button", true, false):
+		button.pressed.connect(func(): RunStats.record_upgrade(button.text))
 
 func _input(event):
 	if event.is_action_pressed("upgrade_menu"):
@@ -24,15 +28,18 @@ func toggle_menu():
 
 func _on_spin_pressed():
 	if ship:
-		ship.spin_power += 200
+		# +15% na poziom (wcześniej +200 przy bazie 10000, czyli tylko +2%)
+		ship.spin_power *= 1.15
 		print("Krecenie zwiekszone!. Nowe kręcenie: ", ship.spin_power)
 	toggle_menu()
 
 
 func _on_power_pressed() -> void:
 	if ship:
-		ship.engine_power += 200
+		ship.engine_power = min(ship.engine_power + 200, MAX_ENGINE_POWER)
 		print("Moc silnika zwiększona! Nowa moc: ", ship.engine_power)
+		if ship.engine_power >= MAX_ENGINE_POWER:
+			%Power.disabled = true
 	toggle_menu()
 
 
@@ -42,22 +49,25 @@ func _on_size_pressed() -> void:
 		var collision = ship.get_node("CollisionShape2D")
 		
 		if sprite and collision:
-			# Zabezpieczenie limitu
-			if sprite.scale.x > 0.2:
+			# Zabezpieczenie limitu: minimum 50% rozmiaru startowego (skala kolizji startowo = 1)
+			if collision.scale.x > MIN_SHIP_SCALE:
 				
-				# Współczynnik zmniejszenia. 0.9
-				var shrink_factor = Vector2(0.9, 0.9)
+				# Zmniejszamy o 10%, ale nie poniżej limitu
+				var new_scale = max(collision.scale.x * 0.9, MIN_SHIP_SCALE)
+				var shrink_factor = Vector2.ONE * (new_scale / collision.scale.x)
 				
 				# Mnożymy skalę obu obiektów
 				sprite.scale *= shrink_factor
 				collision.scale *= shrink_factor
 				
-				var weapon = ship.get_node("WeaponComponent")
+				var weapon = ship.get_node_or_null("ShooterComponent")
 				if weapon:
 					# Przysuwamy miejsce wystrzału bliżej środka statku 
 					weapon.position *= shrink_factor
 				
-				print("Zmniejszono statek! Nowa skala grafiki: ", sprite.scale)
+				print("Zmniejszono statek! Rozmiar względem startu: ", collision.scale.x)
+				if collision.scale.x <= MIN_SHIP_SCALE:
+					%Size.disabled = true
 			else:
 				print("Statek jest już maksymalnie mały!")
 				
@@ -81,9 +91,10 @@ func _on_firerate_pressed() -> void:
 	if ship:
 		var shooter_comp = ship.get_node_or_null("ShooterComponent")
 		if shooter_comp:
-			# Zmniejszamy czas między strzałami o 0.04 sekundy.
-			# max(0.05, ...) to zabezpieczenie, żeby broń nie strzelała nieskończenie szybko (crash gry).
-			shooter_comp.fire_rate = max(0.05, shooter_comp.fire_rate - 0.06)
+			# Cooldown x0.85 = każdy poziom daje stałe ~+18% strzałów na sekundę
+			# (odejmowanie 0.06 s dawało +14% na starcie, a pod koniec ponad +100%).
+			# max(0.05, ...) to zabezpieczenie, żeby broń nie strzelała nieskończenie szybko.
+			shooter_comp.fire_rate = max(0.05, shooter_comp.fire_rate * 0.85)
 			print("Szybkostrzelność zwiększona! Nowy cooldown: ", shooter_comp.fire_rate, "s")
 	toggle_menu()
 
@@ -112,12 +123,14 @@ func _on_multi_shot_pressed() -> void:
 	if ship:
 		var shooter_comp = ship.get_node_or_null("ShooterComponent")
 		if shooter_comp:
-			# Twój skrypt ma ograniczenie @export_range(1, 5), więc limitujemy ulepszenie do max 5 pocisków
-			if shooter_comp.projectile_count < 5:
-				shooter_comp.projectile_count += 1
-				print("Multishot ulepszony! Liczba pocisków wystrzeliwanych naraz: ", shooter_comp.projectile_count)
+			# Nieparzysty poziom dodaje mały pocisk, parzysty powiększa go do pełnego
+			if shooter_comp.multishot_level < shooter_comp.MAX_MULTISHOT_LEVEL:
+				shooter_comp.multishot_level += 1
+				print("Multishot poziom ", shooter_comp.multishot_level, "! Pocisków naraz: ", shooter_comp.get_projectile_count())
+				if shooter_comp.multishot_level >= shooter_comp.MAX_MULTISHOT_LEVEL:
+					%MultiShot.disabled = true
 			else:
-				print("Osiągnięto maksymalny poziom Multishot (5)!")
+				print("Osiągnięto maksymalny poziom Multishot!")
 	toggle_menu()
 	
 

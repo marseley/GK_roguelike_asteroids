@@ -143,5 +143,5 @@ func freeze() -> void:
 	set_process(false)
 	
 	# 3. Wyłączamy kolizje
-	monitoring = false
-	monitorable = false
+	set_deferred("monitoring", false)
+	set_deferred("monitorable", false)

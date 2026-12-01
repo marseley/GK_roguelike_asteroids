@@ -6,6 +6,8 @@ extends Node2D
 func _ready() -> void:
 	# Ukrywamy lub pokazujemy tarczę na start w zależności od tego, czy jest odblokowana
 	visible = is_unlocked
+	# Wrogowie (UFO, myśliwce, rój) są na warstwie 2 – tarcza musi ją wykrywać
+	$Area2D.collision_mask |= 2
 
 func _process(delta: float) -> void:
 	if not is_unlocked:
@@ -18,11 +20,11 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	if not is_unlocked:
 		return
 		
-	# Sprawdzamy, czy obiekt, w który uderzyliśmy, to asteroida
+	# Asteroidy, wrogowie i pociski UFO mają metodę explode()
 	if area.has_method("explode"):
 		# Obliczamy kierunek odepchnięcia odłamków (od statku na zewnątrz)
 		var push_direction = (area.global_position - global_position).normalized()
 		var fake_velocity = push_direction * 300.0 # Nadajemy im prędkość rozlotu
 		
-		# Rozwalamy asteroidę!
+		# Rozwalamy obiekt!
 		area.explode(fake_velocity)

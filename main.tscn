@@ -10,8 +10,106 @@
 [ext_resource type="PackedScene" uid="uid://6ont535rx4bo" path="res://EnemySwarm.tscn" id="8_4c57u"]
 [ext_resource type="PackedScene" uid="uid://cdt7cohqg7iec" path="res://EnemyUFO.tscn" id="9_efxa6"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
-bg_color = Color(0.6872275, 0.4955868, 0.89653367, 0.34117648)
+[sub_resource type="StyleBoxFlat" id="StyleBox_menu_panel"]
+content_margin_left = 40.0
+content_margin_top = 32.0
+content_margin_right = 40.0
+content_margin_bottom = 32.0
+bg_color = Color(0.05, 0.07, 0.12, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.95, 0.76, 0.32, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_btn_normal"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.12, 0.15, 0.24, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.33, 0.48, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_btn_hover"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.2, 0.23, 0.34, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.76, 0.32, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_btn_pressed"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.95, 0.76, 0.32, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.76, 0.32, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_btn_disabled"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.09, 0.1, 0.14, 0.7)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18, 0.2, 0.26, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_btn_focus"]
+
+[sub_resource type="Theme" id="Theme_menu"]
+Button/colors/font_color = Color(0.9, 0.92, 0.97, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(0.08, 0.08, 0.12, 1)
+Button/colors/font_hover_pressed_color = Color(0.08, 0.08, 0.12, 1)
+Button/colors/font_disabled_color = Color(0.45, 0.47, 0.52, 1)
+Button/font_sizes/font_size = 24
+Button/styles/normal = SubResource("StyleBox_btn_normal")
+Button/styles/hover = SubResource("StyleBox_btn_hover")
+Button/styles/pressed = SubResource("StyleBox_btn_pressed")
+Button/styles/hover_pressed = SubResource("StyleBox_btn_pressed")
+Button/styles/disabled = SubResource("StyleBox_btn_disabled")
+Button/styles/focus = SubResource("StyleBox_btn_focus")
+Label/colors/font_color = Color(0.95, 0.76, 0.32, 1)
+Label/font_sizes/font_size = 36
+PanelContainer/styles/panel = SubResource("StyleBox_menu_panel")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lquwl"]
 bg_color = Color(0.49803922, 0.49803922, 0.49803922, 0.41568628)
@@ -41,142 +139,122 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_menu")
 script = ExtResource("3_h2yge")
 ship = NodePath("../../Ship")
 
-[node name="Panel" type="Panel" parent="CanvasLayer/Control" unique_id=556093418]
-modulate = Color(1, 1, 0, 1)
-custom_minimum_size = Vector2(400, 300)
+[node name="Dim" type="ColorRect" parent="CanvasLayer/Control" unique_id=1700000101]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Panel" type="PanelContainer" parent="CanvasLayer/Control" unique_id=556093418]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -192.0
-offset_top = -143.0
-offset_right = 208.0
-offset_bottom = 157.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_h2yge")
 
-[node name="Power" type="Button" parent="CanvasLayer/Control/Panel" unique_id=896793575]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.21400002
-anchor_top = 0.108
-anchor_right = 0.21400002
-anchor_bottom = 0.108
-offset_left = -67.600006
-offset_top = -15.400002
-offset_right = 67.399994
-offset_bottom = 15.599998
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/Control/Panel" unique_id=1700000102]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Title" type="Label" parent="CanvasLayer/Control/Panel/VBox" unique_id=1700000103]
+layout_mode = 2
+text = "NOWY POZIOM!"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CanvasLayer/Control/Panel/VBox" unique_id=1700000104]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.74, 0.82, 1)
+theme_override_font_sizes/font_size = 20
+text = "Wybierz ulepszenie"
+horizontal_alignment = 1
+
+[node name="Grid" type="GridContainer" parent="CanvasLayer/Control/Panel/VBox" unique_id=1700000105]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="Power" type="Button" parent="CanvasLayer/Control/Panel/VBox/Grid" unique_id=1700000106]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 64)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Szybszy statek (maks. 4 poziomy)"
 text = "Prędkość statku"
 
-[node name="Size" type="Button" parent="CanvasLayer/Control/Panel" unique_id=29313513]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.216
-anchor_top = 0.39200002
-anchor_right = 0.216
-anchor_bottom = 0.39200002
-offset_left = -67.4
-offset_top = -15.600006
-offset_right = 67.6
-offset_bottom = 15.399994
-text = "Rozmiar statku"
+[node name="Firerate" type="Button" parent="CanvasLayer/Control/Panel/VBox/Grid" unique_id=1700000107]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 64)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Więcej strzałów na sekundę"
+text = "Szybkostrzelność"
 
-[node name="Spin" type="Button" parent="CanvasLayer/Control/Panel" unique_id=1477983895]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.558
-anchor_top = 2.016
-anchor_right = 0.558
-anchor_bottom = 2.016
-offset_left = -205.20001
-offset_top = -546.8
-offset_right = -70.20001
-offset_bottom = -515.8
+[node name="Spin" type="Button" parent="CanvasLayer/Control/Panel/VBox/Grid" unique_id=1700000108]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 64)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Szybszy obrót statku"
 text = "Manewrowość"
 
-[node name="Xp" type="Button" parent="CanvasLayer/Control/Panel" unique_id=1260142624]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.49600002
-anchor_top = 0.882
-anchor_right = 0.49600002
-anchor_bottom = 0.882
-offset_left = -67.40001
-offset_top = -15.600006
-offset_right = 67.59999
-offset_bottom = 15.399994
-text = "Przelicznik XP"
-
-[node name="Firerate" type="Button" parent="CanvasLayer/Control/Panel" unique_id=834864767]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.78200006
-anchor_top = 0.105000004
-anchor_right = 0.78200006
-anchor_bottom = 0.105000004
-offset_left = -70.80002
-offset_top = -14.500002
-offset_right = 77.19998
-offset_bottom = 16.499998
-text = "Szybkosztrzelność"
-
-[node name="BulletSize" type="Button" parent="CanvasLayer/Control/Panel" unique_id=320935631]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.78700006
-anchor_top = 0.245
-anchor_right = 0.78700006
-anchor_bottom = 0.245
-offset_left = -73.80002
-offset_top = -15.5
-offset_right = 74.19998
-offset_bottom = 15.5
+[node name="BulletSize" type="Button" parent="CanvasLayer/Control/Panel/VBox/Grid" unique_id=1700000109]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 64)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Większe pociski"
 text = "Rozmiar pocisków"
 
-[node name="BulletSpeed" type="Button" parent="CanvasLayer/Control/Panel" unique_id=1477710746]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.78900003
-anchor_top = 0.395
-anchor_right = 0.78900003
-anchor_bottom = 0.395
-offset_left = -77.600006
-offset_top = -15.5
-offset_right = 77.399994
-offset_bottom = 15.5
+[node name="Size" type="Button" parent="CanvasLayer/Control/Panel/VBox/Grid" unique_id=1700000110]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 64)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Mniejszy statek, trudniej go trafić"
+text = "Rozmiar statku"
+
+[node name="BulletSpeed" type="Button" parent="CanvasLayer/Control/Panel/VBox/Grid" unique_id=1700000111]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 64)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Szybsze pociski"
 text = "Prędkość pocisków"
 
-[node name="MultiShot" type="Button" parent="CanvasLayer/Control/Panel" unique_id=1950709877]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.794
-anchor_top = 0.54200006
-anchor_right = 0.794
-anchor_bottom = 0.54200006
-offset_left = -67.600006
-offset_top = -15.600021
-offset_right = 67.399994
-offset_bottom = 15.399979
+[node name="Shield" type="Button" parent="CanvasLayer/Control/Panel/VBox/Grid" unique_id=1700000112]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 64)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Krążąca tarcza niszcząca wrogów"
+text = "Tarcza"
+
+[node name="MultiShot" type="Button" parent="CanvasLayer/Control/Panel/VBox/Grid" unique_id=1700000113]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 64)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Dodatkowe pociski"
 text = "Wielostrzał"
 
-[node name="Shield" type="Button" parent="CanvasLayer/Control/Panel" unique_id=1607821387]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.21900001
-anchor_top = 0.535
-anchor_right = 0.21900001
-anchor_bottom = 0.535
-offset_left = -67.600006
-offset_top = -15.500015
-offset_right = 67.399994
-offset_bottom = 15.499985
-text = "Tarcza"
+[node name="Xp" type="Button" parent="CanvasLayer/Control/Panel/VBox" unique_id=1260142624]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Więcej XP z każdego wroga"
+text = "Przelicznik XP"
 
 [node name="AsteroidSpawner" type="Node" parent="." unique_id=1325656602 node_paths=PackedStringArray("player")]
 script = ExtResource("4_1bvp3")
@@ -195,12 +273,12 @@ theme_override_styles/background = SubResource("StyleBoxFlat_lquwl")
 theme_override_styles/fill = SubResource("StyleBoxFlat_7mycd")
 step = 0.1
 
-[connection signal="pressed" from="CanvasLayer/Control/Panel/Power" to="CanvasLayer/Control" method="_on_power_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/Panel/Size" to="CanvasLayer/Control" method="_on_size_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/Panel/Spin" to="CanvasLayer/Control" method="_on_spin_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/Panel/Xp" to="CanvasLayer/Control" method="_on_xp_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/Panel/Firerate" to="CanvasLayer/Control" method="_on_firerate_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/Panel/BulletSize" to="CanvasLayer/Control" method="_on_bullet_size_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/Panel/BulletSpeed" to="CanvasLayer/Control" method="_on_bullet_speed_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/Panel/MultiShot" to="CanvasLayer/Control" method="_on_multi_shot_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/Panel/Shield" to="CanvasLayer/Control" method="_on_shield_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Panel/VBox/Grid/Power" to="CanvasLayer/Control" method="_on_power_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Panel/VBox/Grid/Size" to="CanvasLayer/Control" method="_on_size_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Panel/VBox/Grid/Spin" to="CanvasLayer/Control" method="_on_spin_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Panel/VBox/Xp" to="CanvasLayer/Control" method="_on_xp_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Panel/VBox/Grid/Firerate" to="CanvasLayer/Control" method="_on_firerate_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Panel/VBox/Grid/BulletSize" to="CanvasLayer/Control" method="_on_bullet_size_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Panel/VBox/Grid/BulletSpeed" to="CanvasLayer/Control" method="_on_bullet_speed_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Panel/VBox/Grid/MultiShot" to="CanvasLayer/Control" method="_on_multi_shot_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Panel/VBox/Grid/Shield" to="CanvasLayer/Control" method="_on_shield_pressed"]

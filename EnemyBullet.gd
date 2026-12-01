@@ -19,8 +19,12 @@ func _on_body_entered(body: Node2D) -> void:
 		body.die("Pocisk UFO")
 		queue_free()
 
+## Wywoływane przez tarczę gracza
+func explode(_hit_velocity: Vector2 = Vector2.ZERO) -> void:
+	queue_free()
+
 func freeze() -> void:
 	velocity = Vector2.ZERO
 	set_process(false)
-	monitoring = false
-	monitorable = false
+	set_deferred("monitoring", false)
+	set_deferred("monitorable", false)
